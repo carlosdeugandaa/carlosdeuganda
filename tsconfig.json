@@ -1,0 +1,64 @@
+{
+  // "compilerOptions" = rules for how TypeScript compiles our code
+  "compilerOptions": {
+    // "target" = which JavaScript version the output should be.
+    // ES2017 is modern enough for all browsers, safe fallback.
+    "target": "ES2017",
+
+    // "lib" = which built-in APIs TypeScript knows about.
+    // dom = browser stuff (window, document)
+    // dom.iterable = things like for...of on DOM lists
+    // esnext = latest JS features
+    "lib": ["dom", "dom.iterable", "esnext"],
+
+    // "allowJs" = let us mix .js files with .ts/.tsx files
+    "allowJs": true,
+
+    // "skipLibCheck" = don't type-check node_modules (faster builds)
+    "skipLibCheck": true,
+
+    // "strict" = turn on all strict type-checking (good, catches bugs)
+    "strict": true,
+
+    // "noEmit" = don't output .js files. Next.js handles compilation itself.
+    "noEmit": true,
+
+    // "esModuleInterop" = allows "import x from 'y'" syntax on older modules
+    "esModuleInterop": true,
+
+    // "module" = what module system to use in output (ES modules)
+    "module": "esnext",
+
+    // "moduleResolution" = how TypeScript finds imports (Node-style)
+    "moduleResolution": "bundler",
+
+    // "resolveJsonModule" = lets us "import data from './data.json'"
+    "resolveJsonModule": true,
+
+    // "isolatedModules" = each file must be independently compilable
+    // (required by Next.js for fast rebuilds)
+    "isolatedModules": true,
+
+    // "jsx" = how to handle JSX syntax ("preserve" = let Next.js handle it)
+    "jsx": "preserve",
+
+    // "incremental" = cache previous builds for faster rebuilds
+    "incremental": true,
+
+    // "plugins" = Next.js TypeScript plugin for better IntelliSense
+    "plugins": [{ "name": "next" }],
+
+    // "paths" = import shortcuts.
+    // This is what lets us write "@/components/Navbar"
+    // instead of "../../../components/Navbar"
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+
+  // "include" = which files TypeScript should look at
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+
+  // "exclude" = which files to skip
+  "exclude": ["node_modules"]
+}
