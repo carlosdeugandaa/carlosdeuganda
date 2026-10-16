@@ -1,0 +1,126 @@
+/* ============================================================
+   globals.css
+   This is the GLOBAL stylesheet. Every page in the app imports
+   it automatically (via src/app/layout.tsx), so styles here
+   apply to the entire site.
+   ============================================================ */
+
+
+/* ------------------------------------------------------------
+   1) TAILWIND LAYERS
+   Tailwind is split into 3 layers. The order matters:
+     - base:       resets + default element styles
+     - components: reusable class-based components
+     - utilities:  one-off helper classes (bg-accent, mt-4, ...)
+   We MUST import them in this order.
+   ------------------------------------------------------------ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+/* ------------------------------------------------------------
+   2) DESIGN TOKENS (CSS variables)
+   Central place for our palette and typography.
+   If we ever want to change the accent color,
+   we only change it here (and in tailwind.config.ts).
+   ------------------------------------------------------------ */
+:root {
+  --bg: #f7f5f0;       /* warm off-white background        */
+  --ink: #1a1a1a;      /* near-black text                  */
+  --muted: #6b6b6b;    /* grey for secondary text          */
+  --accent: #c56a4e;   /* terracotta accent color          */
+}
+
+
+/* ------------------------------------------------------------
+   3) SMOOTH SCROLLING
+   When a user clicks an anchor link like "/#work",
+   the page glides to the section instead of jumping.
+   ------------------------------------------------------------ */
+html {
+  scroll-behavior: smooth;
+}
+
+
+/* ------------------------------------------------------------
+   4) BASE BODY STYLES
+   Applied to every page.
+   - background + text color from our tokens
+   - font-feature-settings: turns on nicer alternate glyphs
+     in Inter (tabbed numbers, cleaner letter shapes)
+   - -webkit-font-smoothing: makes text crisper on macOS/iOS
+   ------------------------------------------------------------ */
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-feature-settings: "ss01", "cv01";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* ------------------------------------------------------------
+   5) TECH CAROUSEL ANIMATION
+   Used by TechCarousel.tsx.
+
+   @keyframes marquee:
+     - starts at position 0
+     - ends at -50%
+   Because we duplicate the list of icons twice inside the
+   component, moving by -50% creates a seamless infinite loop.
+
+   .marquee:
+     - display:flex -> lays icons in a row
+     - width:max-content -> as wide as the content needs
+     - animation:40s linear infinite -> slow, constant speed
+
+   .marquee:hover:
+     - pauses the animation when the user hovers,
+       so they can actually look at an icon
+   ------------------------------------------------------------ */
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+
+.marquee:hover {
+  animation-play-state: paused;
+}
+
+
+/* ------------------------------------------------------------
+   6) DROPCAP ITALIC FIRST LETTER
+   Used on section headings like "What I do" and "Selected work".
+
+   .dropcap::first-letter targets the very first letter
+   of an element with this class and turns it:
+     - italic
+     - accent-colored
+     - serif font
+
+   Result: an elegant editorial touch, like a magazine headline.
+   ------------------------------------------------------------ */
+.dropcap::first-letter {
+  font-style: italic;
+  color: var(--accent);
+  font-family: var(--font-serif);
+}
+
+
+/* ------------------------------------------------------------
+   7) SELECTION COLOR
+   When the user highlights text with their finger/mouse,
+   the highlight uses our accent color instead of default blue.
+   Small detail, big premium feel.
+   ------------------------------------------------------------ */
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
