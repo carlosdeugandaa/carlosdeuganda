@@ -1,14 +1,15 @@
 /* ============================================================
-   Services.tsx  —  "What I do" SECTION  [HEADING CENTERED]
+   Services.tsx  —  "What I do" SECTION  [EVERYTHING CENTERED]
    ------------------------------------------------------------
-   Three-column grid explaining what you offer.
+   Three columns — number, title, and description all centered.
 
    FIX LOG:
-     - Section heading "What I do" is now CENTERED (text-center).
-     - The 3 columns themselves stay left-aligned inside, because
-       centered text inside a 3-column grid looks messy — the
-       editorial standard is centered section title + left-aligned
-       column content.
+     - text-center is now applied EXPLICITLY to each child
+       element (number div, h3 title, p description), not just
+       relying on the parent cascade.
+     - This guarantees the 01 / 02 / 03 numbers, the "Websites" /
+       "Apps" / "Digital Graphics" titles, and every line of the
+       description all sit on the center axis.
    ============================================================ */
 
 "use client";
@@ -35,7 +36,7 @@ export default function Services() {
     <section className="px-6 py-24">
       <div className="max-w-6xl mx-auto">
 
-        {/* HEADING — now centered with text-center */}
+        {/* SECTION HEADING — centered */}
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -54,17 +55,30 @@ export default function Services() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: i * 0.15 }}
-              className="border-t border-black/10 pt-6"
+              className="border-t border-black/10 pt-6 text-center"
             >
-              <div className="text-xs text-[#c56a4e] mb-2">
+
+              {/* NUMBER — 01 / 02 / 03 — centered */}
+              <div className="text-xs text-[#c56a4e] mb-2 text-center">
                 {String(i + 1).padStart(2, "0")}
               </div>
-              <h3 className="font-serif text-3xl mb-3">{s.title}</h3>
-              <p className="text-[#6b6b6b] leading-relaxed">{s.desc}</p>
+
+              {/* TITLE — Websites / Apps / Digital Graphics — centered */}
+              <h3 className="font-serif text-3xl mb-3 text-center">
+                {s.title}
+              </h3>
+
+              {/* DESCRIPTION — centered, but with a max-width
+                  so long lines don't stretch too wide inside the
+                  column (mx-auto keeps the block centered). */}
+              <p className="text-[#6b6b6b] leading-relaxed text-center max-w-sm mx-auto">
+                {s.desc}
+              </p>
+
             </motion.div>
           ))}
         </div>
       </div>
     </section>
   );
-                 }
+                        }
