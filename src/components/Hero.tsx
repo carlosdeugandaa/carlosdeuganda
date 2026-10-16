@@ -1,23 +1,17 @@
 /* ============================================================
-   Hero.tsx  —  HERO SECTION (top of homepage)
+   Hero.tsx  —  HERO SECTION  [FULLY CENTERED]
    ------------------------------------------------------------
-   The first thing a visitor sees. Big, editorial, cinematic.
+   Every element sits on the horizontal center axis:
+     - Name "Carlos De Uganda"
+     - Tagline
+     - Both buttons
 
-   Content:
-     1. Massive name   ->  "Carlos De Uganda" (C in italic accent)
-     2. Tagline        ->  what you do, in one line
-     3. Buttons        ->  "View Work" + "Get in Touch"
-
-   FIX LOG:
-     - Removed the "Luzira · Kampala · Uganda" line (now only in footer)
-     - min-h-screen -> min-h-[100svh]
-         Why: 100vh on phones is TALLER than the visible area
-         (it assumes the browser URL bar is hidden). That pushed
-         the "centered" content below the real center.
-         100svh = Small Viewport Height = the height when the
-         browser chrome IS visible. This is the correct unit for
-         full-height sections on mobile.
-     - pt-24 -> pt-20 to stop the padding from fighting centering.
+   How the centering is enforced:
+     1. "text-center" on the section -> centers text inside blocks
+     2. "flex flex-col items-center" on the inner wrapper ->
+        forces every child block onto the horizontal center
+     3. "justify-center" on the buttons row -> buttons stay
+        centered even when they wrap to two lines
    ============================================================ */
 
 "use client";
@@ -27,46 +21,24 @@ import Link from "next/link";
 
 export default function Hero() {
   return (
-    /* ----------------------------------------------------------
-       SECTION WRAPPER
-       ----------------------------------------------------------
-       min-h-screen         -> fallback for very old browsers
-       min-h-[100svh]       -> modern correct height on phones
-       flex items-center    -> vertically center the content
-       px-6                 -> horizontal padding on phones
-       pt-20                -> room so the fixed navbar doesn't cover
-       ---------------------------------------------------------- */
-    <section className="min-h-screen min-h-[100svh] flex items-center px-6 pt-20">
-      <div className="max-w-6xl mx-auto w-full">
+    <section className="min-h-screen min-h-[100svh] flex items-center justify-center px-6 pt-20 text-center">
+      {/* flex flex-col + items-center = everything stacks on the
+          horizontal center axis, no matter how wide each block is */}
+      <div className="w-full max-w-4xl flex flex-col items-center">
 
-        {/* ----------------------------------------------------
-           MASSIVE NAME
-           ----------------------------------------------------
-           font-serif      ->  the elegant Instrument Serif
-           text-[13vw]     ->  scales with viewport on phones
-           md:text-[7vw]   ->  switches to 7vw on tablet+
-           leading-[0.95]  ->  tight line-height for editorial look
-           tracking-tight  ->  slightly tighter letter spacing
-
-           The <span> turns just the "C" italic + terracotta.
-           ---------------------------------------------------- */}
+        {/* NAME */}
         <motion.h1
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="font-serif text-[13vw] md:text-[7vw] leading-[0.95] tracking-tight"
+          className="font-serif text-[13vw] md:text-7xl leading-[0.95] tracking-tight"
         >
           <span className="italic text-[#c56a4e]">C</span>arlos
           <br />
           De Uganda
         </motion.h1>
 
-        {/* ----------------------------------------------------
-           TAGLINE
-           ----------------------------------------------------
-           Max width so it wraps nicely instead of stretching.
-           Delayed 0.2s so it appears after the name settles.
-           ---------------------------------------------------- */}
+        {/* TAGLINE */}
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -77,19 +49,12 @@ export default function Hero() {
           that feel effortless — from Kampala to the world.
         </motion.p>
 
-        {/* ----------------------------------------------------
-           CTA BUTTONS
-           ----------------------------------------------------
-           Primary:   solid dark pill   ->  "View Work →"
-           Secondary: outlined pill      ->  "Get in Touch"
-           flex-wrap keeps them from squishing on tiny screens.
-           Delayed 0.4s so they appear last.
-           ---------------------------------------------------- */}
+        {/* BUTTONS */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
-          className="mt-10 flex flex-wrap gap-4"
+          className="mt-10 flex flex-wrap justify-center gap-4"
         >
           <Link
             href="/work"
@@ -109,4 +74,4 @@ export default function Hero() {
       </div>
     </section>
   );
-                       }
+         }
