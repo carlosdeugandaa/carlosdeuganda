@@ -25,6 +25,9 @@ import { Inter, Instrument_Serif } from "next/font/google";
 // Our global stylesheet (Tailwind + custom tokens + animations)
 import "./globals.css";
 
+// The floating WhatsApp button (now global)
+import WhatsAppButton from "@/components/WhatsAppButton";
+
 // ------------------------------------------------------------
 // FONT SETUP
 // ------------------------------------------------------------
@@ -73,7 +76,7 @@ export const metadata: Metadata = {
   // some tools still read them — cheap to include).
   keywords: [
     "carlosdeuganda",
-     "Carlos Uganda",
+    "Carlos Uganda",
     "Carlos De Uganda",
     "web developer Uganda",
     "full stack developer Kampala",
@@ -159,7 +162,10 @@ export default function RootLayout({
       {/* body has `font-sans` as the default font */}
       <body className="font-sans antialiased">
         {children}
+        
+        {/* Floating WhatsApp button on every page */}
+        <WhatsAppButton />
       </body>
     </html>
   );
-}
+                               }
