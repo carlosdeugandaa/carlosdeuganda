@@ -26,4 +26,15 @@ export const projects: Project[] = [
     results: "Delivered a fast, responsive, and intuitive shopping platform that enhances user engagement, boosts sales through prominent daily deals, and provides a reliable checkout experience for local customers.",
   },
   // Add the next project below this line
+
+     {
+    slug: "mamacycle-ug",
+    title: "MamaCycle UG",
+    tag: "Health / PWA",
+    image: "/images/mamacycle.png",
+    description: "A simple, private, and free reproductive period and pregnancy tracking app built for women in Uganda.",
+    problem: "Women in Uganda lacked a simple, private, and culturally relevant way to track their menstrual cycles and pregnancies, especially in areas with poor internet connectivity. Access to trusted health information and qualified professionals was also limited.",
+    solution: "Built an offline-first Progressive Web App (PWA) that allows users to track cycles, log symptoms, and read health articles without an internet connection. Integrated dual-language support (Luganda and English) and a direct feature to contact qualified health workers.",
+    results: "Empowered local women with a reliable, private health tool that works anywhere. The multilingual support and direct access to health professionals significantly improved health literacy and user trust.",
+  },
 ];
