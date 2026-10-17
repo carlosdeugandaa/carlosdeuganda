@@ -19,8 +19,8 @@ import {
 import { FaDev } from "react-icons/fa";
 import { SiHashnode } from "react-icons/si";
 
-// 👇 PASTE YOUR WEB3FORMS ACCESS KEY HERE (Get it from web3forms.com)
-const WEB3FORMS_ACCESS_KEY = "YOUR_ACCESS_KEY_HERE";
+// 👇 YOUR ACTUAL WEB3FORMS ACCESS KEY IS NOW HERE
+const WEB3FORMS_ACCESS_KEY = "169ec679-4acf-412d-8368-bc5d56b59801";
 
 const socials = [
   { href: "https://instagram.com/carlosdeuganda",   label: "Instagram", Icon: FaInstagram },
@@ -48,8 +48,8 @@ export default function ContactPage() {
     const form = e.currentTarget;
     const formData = new FormData(form);
     
-    // Add the Web3Forms access key
-    formData.append("access_key", 169ec679-4acf-412d-8368-bc5d56b59801);
+    // Add the Web3Forms access key (it pulls from the constant at the top)
+    formData.append("access_key", WEB3FORMS_ACCESS_KEY);
 
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
@@ -248,4 +248,4 @@ export default function ContactPage() {
       <Footer />
     </>
   );
-          }
+                          }
