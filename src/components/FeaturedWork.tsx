@@ -1,37 +1,19 @@
 /* ============================================================
-   FeaturedWork.tsx  —  "Selected work" SECTION  [CENTERED]
-   ------------------------------------------------------------
-   Dark band featuring your best projects.
-
-   FIX LOG:
-     - Heading and "All projects →" link used to sit in a
-       justify-between row (heading left, link right).
-     - Now they STACK and both CENTER: heading on top, link
-       directly underneath. This matches the centered layout
-       used across the site.
+   FeaturedWork.tsx  —  HOMEPAGE CAROUSEL
    ============================================================ */
 
 "use client";
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-
-const projects = [
-  { slug: "project-one",   title: "Project One",   tag: "Web App" },
-  { slug: "project-two",   title: "Project Two",   tag: "Website" },
-  { slug: "project-three", title: "Project Three", tag: "Mobile App" },
-  { slug: "project-four",  title: "Project Four",  tag: "Branding" },
-];
+import { projects } from "@/data/projects";
 
 export default function FeaturedWork() {
   return (
-    <section className="px-6 py-24 bg-[#1a1a1a] text-[#f7f5f0]">
-      <div className="max-w-6xl mx-auto">
-
-        {/* HEADING BLOCK — now stacked & centered.
-            No more justify-between. Heading on top,
-            link right below it, both centered. */}
-        <div className="text-center mb-16">
+    <section className="py-24 bg-[#1a1a1a] text-[#f7f5f0] overflow-hidden">
+      <div className="max-w-6xl mx-auto px-6">
+        {/* HEADING */}
+        <div className="text-center mb-12">
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -41,38 +23,56 @@ export default function FeaturedWork() {
           >
             Selected work
           </motion.h2>
+        </div>
+      </div>
 
-          <Link
-            href="/work"
-            className="inline-block mt-4 text-sm hover:text-[#c56a4e] transition"
+      {/* 
+        CAROUSEL CONTAINER 
+        - overflow-x-auto allows horizontal scrolling
+        - snap-x makes it snap to the cards
+        - no-scrollbar hides the ugly scrollbar (from globals.css)
+      */}
+      <div className="flex overflow-x-auto snap-x snap-mandatory gap-6 px-6 md:px-[calc((100vw-72rem)/2)] no-scrollbar pb-8">
+        {projects.map((p, i) => (
+          <motion.div
+            key={p.slug}
+            initial={{ opacity: 0, x: 50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: i * 0.1 }}
+            className="min-w-[85vw] md:min-w-[600px] snap-center"
           >
-            All projects →
-          </Link>
-        </div>
+            <Link href={`/work/${p.slug}`} className="block group">
+              {/* Image container - 1200x800 ratio is aspect-[3/2] */}
+              <div className="aspect-[3/2] bg-[#2a2a2a] rounded-lg overflow-hidden mb-4 group-hover:opacity-90 transition-opacity duration-300">
+                <img 
+                  src={p.image} 
+                  alt={p.title} 
+                  className="w-full h-full object-cover"
+                />
+              </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {projects.map((p, i) => (
-            <motion.div
-              key={p.slug}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: i * 0.1 }}
-            >
-              <Link href={`/work/${p.slug}`} className="block group">
-                <div className="aspect-[4/3] bg-[#2a2a2a] rounded-lg overflow-hidden mb-4 group-hover:scale-[1.02] transition-transform duration-500" />
+              {/* Title & Tag */}
+              <div className="flex items-center justify-between">
+                <h3 className="font-serif text-2xl group-hover:text-[#c56a4e] transition-colors">{p.title}</h3>
+                <span className="text-xs uppercase tracking-widest text-[#6b6b6b]">
+                  {p.tag}
+                </span>
+              </div>
+            </Link>
+          </motion.div>
+        ))}
+      </div>
 
-                <div className="flex items-center justify-between">
-                  <h3 className="font-serif text-2xl">{p.title}</h3>
-                  <span className="text-xs uppercase tracking-widest text-[#6b6b6b]">
-                    {p.tag}
-                  </span>
-                </div>
-              </Link>
-            </motion.div>
-          ))}
-        </div>
+      {/* VIEW ALL BUTTON */}
+      <div className="text-center mt-8">
+        <Link
+          href="/work"
+          className="inline-block px-8 py-3 border border-white/20 rounded-full text-sm hover:border-[#c56a4e] hover:text-[#c56a4e] transition"
+        >
+          View all projects →
+        </Link>
       </div>
     </section>
   );
-               }
+      }
