@@ -19,7 +19,7 @@ import {
 import { FaDev } from "react-icons/fa";
 import { SiHashnode } from "react-icons/si";
 
-// 👇 PASTE YOUR WEB3FORMS ACCESS KEY HERE
+// 👇 PASTE YOUR WEB3FORMS ACCESS KEY HERE (Get it from web3forms.com)
 const WEB3FORMS_ACCESS_KEY = "YOUR_ACCESS_KEY_HERE";
 
 const socials = [
@@ -44,9 +44,12 @@ export default function ContactPage() {
     setSubmitStatus("idle");
     setErrorMessage("");
 
-    const formData = new FormData(e.currentTarget);
-    // Add the access key to the form data
-    formData.append("access_key", WEB3FORMS_ACCESS_KEY);
+    // Save the form reference BEFORE the async request
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    
+    // Add the Web3Forms access key
+    formData.append("access_key", 169ec679-4acf-412d-8368-bc5d56b59801);
 
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
@@ -58,7 +61,7 @@ export default function ContactPage() {
 
       if (data.success) {
         setSubmitStatus("success");
-        e.currentTarget.reset(); // Clear the form
+        form.reset(); // Safely reset the form using the saved reference
       } else {
         console.error("Web3Forms Error:", data);
         setSubmitStatus("error");
@@ -245,4 +248,4 @@ export default function ContactPage() {
       <Footer />
     </>
   );
-   }
+          }
