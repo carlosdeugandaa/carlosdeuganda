@@ -1,9 +1,5 @@
 /* ============================================================
    projects.ts  —  LOCAL DATA
-   ------------------------------------------------------------
-   Copy the object inside the array for each new project you 
-   want to add. Make sure the "slug" is unique and matches 
-   the URL you want (e.g., "my-project" -> /work/my-project).
    ============================================================ */
 
 export interface Project {
@@ -19,14 +15,15 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    slug: "project-slug",
-    title: "Project Title",
-    tag: "Website / App / AI",
-    image: "https://your-image-url.com/image.jpg",
-    description: "A short one-liner shown on the Work page.",
-    problem: "Explain the problem that inspired this project.",
-    solution: "Explain how you solved the problem.",
-    results: "Explain the results or impact of the project.",
+    slug: "dukkastore",
+    title: "DukkaStore",
+    tag: "E-Commerce",
+    // Make sure to upload the image to public/images/dukkastore.png
+    image: "/images/dukkastore.png", 
+    description: "A modern e-commerce platform built for a smooth shopping experience, allowing users to shop online using local currency (Ush).",
+    problem: "Local shoppers and businesses needed a seamless, mobile-first way to buy and sell products online using Ugandan Shillings, without the friction of complicated checkouts or unoptimized interfaces.",
+    solution: "Developed a high-performance e-commerce web application using Next.js, React, and Tailwind CSS. Implemented a mobile-first design, a secure checkout process, and integrated local currency pricing alongside features like hot deals and categorized browsing.",
+    results: "Delivered a fast, responsive, and intuitive shopping platform that enhances user engagement, boosts sales through prominent daily deals, and provides a reliable checkout experience for local customers.",
   },
-  // Copy and paste the block above to add more projects
+  // Add the next project below this line
 ];
