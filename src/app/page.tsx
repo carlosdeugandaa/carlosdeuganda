@@ -1,79 +1,104 @@
 /* ============================================================
-   page.tsx  —  HOMEPAGE  (/)
+   layout.tsx  —  ROOT LAYOUT
    ------------------------------------------------------------
-   In Next.js (App Router), whatever is exported as `default`
-   from this file becomes the page rendered at "/".
+   Wraps EVERY page in the app. Loads fonts, defines SEO
+   metadata, applies global CSS, and mounts the floating
+   WhatsApp button globally.
 
-   This file is INTENTIONALLY minimal — it just stacks
-   the section components in the order we want them to appear
-   on screen, top to bottom:
-
-       Navbar        -> fixed header with links
-       Hero          -> name + role + CTA buttons
-       Stats         -> 2+ / 10+ / 90%
-       TechCarousel  -> infinite scrolling tech icons
-       Services      -> what I do (3 columns)
-       FeaturedWork  -> dark section, project cards
-       ContactCTA    -> big closing call-to-action
-       Footer        -> copyright + socials
-
-   Why split it like this?  Because every section lives in its
-   own file under src/components/. That means:
-     - Editing one section can't break another
-     - We can reuse a section on another page if we want
-     - Vercel only re-builds what changed
+   FIX LOG:
+     - Imported and mounted <WhatsAppButton /> so it appears on
+       every page, not just the homepage.
    ============================================================ */
 
-// --- Imports --------------------------------------------------
-// Each import below pulls in a section component.
-// The "@/..." shortcut means "start from /src" (see tsconfig.json).
-import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import Stats from "@/components/Stats";
-import TechCarousel from "@/components/TechCarousel";
-import Services from "@/components/Services";
-import FeaturedWork from "@/components/FeaturedWork";
-import ContactCTA from "@/components/ContactCTA";
-import Footer from "@/components/Footer";
+import type { Metadata } from "next";
+import { Inter, Instrument_Serif } from "next/font/google";
+import "./globals.css";
 
-// --- Page -----------------------------------------------------
-export default function Home() {
+/* Our floating WhatsApp button — now global */
+import WhatsAppButton from "@/components/WhatsAppButton";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const serif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-serif",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://carlosdeuganda.dev"),
+  title: {
+    default: "Carlos De Uganda — Full-Stack Developer",
+    template: "%s | Carlos De Uganda",
+  },
+  description:
+    "Full-stack web developer based in Luzira, Kampala, Uganda. I build websites, apps, and digital graphics with React, Next.js, Firebase, and Laravel.",
+  keywords: [
+    "Carlos De Uganda",
+    "web developer Uganda",
+    "full stack developer Kampala",
+    "React developer",
+    "Next.js developer",
+    "Firebase developer",
+    "Laravel developer",
+    "freelance web developer Uganda",
+  ],
+  authors: [{ name: "Carlos De Uganda" }],
+  creator: "Carlos De Uganda",
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "https://carlosdeuganda.dev",
+    siteName: "Carlos De Uganda",
+    title: "Carlos De Uganda — Full-Stack Developer",
+    description:
+      "Websites, apps, and digital graphics from Kampala, Uganda.",
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "Carlos De Uganda — Full-Stack Developer",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Carlos De Uganda — Full-Stack Developer",
+    description:
+      "Websites, apps, and digital graphics from Kampala, Uganda.",
+    images: ["/og.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
-    // A fragment (<>...</>) wraps everything without adding
-    // an extra <div> to the page — cleaner HTML output.
-    <>
-      {/* Fixed top navigation */}
-      <Navbar />
+    <html lang="en" className={`${inter.variable} ${serif.variable}`}>
+      <body className="font-sans antialiased">
+        {children}
 
-      {/* Everything between navbar and footer goes inside <main>
-          so screen readers and search engines know it's the
-          primary content of the page. */}
-      <main>
-        {/* 1. Above-the-fold hero: your name + tagline + CTAs */}
-        <Hero />
-
-        {/* 2. Quick numbers: experience, projects, satisfaction */}
-        <Stats />
-
-        {/* 3. Infinite-scrolling strip of tech logos */}
-        <TechCarousel />
-
-        {/* 4. Three-column grid: Websites / Apps / Digital Graphics */}
-        <Services />
-
-        {/* 5. Dark section featuring selected projects */}
-        <FeaturedWork />
-
-        {/* 6. Big closing "Have a project in mind?" call-to-action */}
-        <ContactCTA />
-      </main>
-
-      {/* Site footer with copyright + links */}
-      <Footer />
-
-      {/* NOTE: The floating WhatsApp button will be added LATER
-          as its own component (File 17.5) and mounted in
-          layout.tsx so it appears on EVERY page — not just home. */}
-    </>
+        {/* Global floating WhatsApp button — appears on every page */}
+        <WhatsAppButton />
+      </body>
+    </html>
   );
-  }
+   }
