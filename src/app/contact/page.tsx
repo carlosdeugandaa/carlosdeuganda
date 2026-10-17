@@ -1,11 +1,10 @@
 /* ============================================================
-   contact/page.tsx  —  CONTACT PAGE
+   contact/page.tsx  —  CONTACT PAGE (Powered by Web3Forms)
    ============================================================ */
 
 "use client";
 
-import { useRef, useState } from "react";
-import emailjs from "@emailjs/browser";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -20,10 +19,8 @@ import {
 import { FaDev } from "react-icons/fa";
 import { SiHashnode } from "react-icons/si";
 
-// YOUR EMAILJS KEYS
-const EMAILJS_SERVICE_ID = "service_axjr5lg";
-const EMAILJS_TEMPLATE_ID = "af0w6qu";
-const EMAILJS_PUBLIC_KEY = "HVk7_iMGpq6p7yVdK";
+// 👇 PASTE YOUR WEB3FORMS ACCESS KEY HERE
+const WEB3FORMS_ACCESS_KEY = "YOUR_ACCESS_KEY_HERE";
 
 const socials = [
   { href: "https://instagram.com/carlosdeuganda",   label: "Instagram", Icon: FaInstagram },
@@ -37,36 +34,43 @@ const socials = [
 ];
 
 export default function ContactPage() {
-  const formRef = useRef<HTMLFormElement>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState("");
 
-  const sendEmail = (e: React.FormEvent) => {
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!formRef.current) return;
-
     setIsSubmitting(true);
     setSubmitStatus("idle");
+    setErrorMessage("");
 
-    emailjs
-      .sendForm(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_TEMPLATE_ID,
-        formRef.current,
-        EMAILJS_PUBLIC_KEY
-      )
-      .then(
-        () => {
-          setSubmitStatus("success");
-          setIsSubmitting(false);
-          formRef.current?.reset();
-        },
-        (error) => {
-          console.error("EmailJS Error:", error);
-          setSubmitStatus("error");
-          setIsSubmitting(false);
-        }
-      );
+    const formData = new FormData(e.currentTarget);
+    // Add the access key to the form data
+    formData.append("access_key", WEB3FORMS_ACCESS_KEY);
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData,
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        setSubmitStatus("success");
+        e.currentTarget.reset(); // Clear the form
+      } else {
+        console.error("Web3Forms Error:", data);
+        setSubmitStatus("error");
+        setErrorMessage(data.message || "Something went wrong.");
+      }
+    } catch (error) {
+      console.error("Fetch Error:", error);
+      setSubmitStatus("error");
+      setErrorMessage("Network error. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -160,7 +164,7 @@ export default function ContactPage() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
             >
-              <form ref={formRef} onSubmit={sendEmail} className="space-y-6">
+              <form onSubmit={onSubmit} className="space-y-6">
                 {/* Name */}
                 <div>
                   <label htmlFor="name" className="block text-sm mb-2 text-[#6b6b6b]">Name</label>
@@ -227,7 +231,9 @@ export default function ContactPage() {
                   <p className="text-green-600 text-sm mt-4">Message sent successfully! I'll get back to you soon.</p>
                 )}
                 {submitStatus === "error" && (
-                  <p className="text-red-600 text-sm mt-4">Something went wrong. Please try again or email me directly.</p>
+                  <p className="text-red-600 text-sm mt-4 font-mono break-all bg-red-50 p-2 rounded">
+                    Error: {errorMessage}
+                  </p>
                 )}
               </form>
             </motion.div>
@@ -239,4 +245,4 @@ export default function ContactPage() {
       <Footer />
     </>
   );
-  }
+   }
