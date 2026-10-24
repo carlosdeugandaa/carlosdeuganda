@@ -6,6 +6,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import Image from "next/image"; // 👈 Added Next.js Image optimization
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { projects } from "@/data/projects";
@@ -43,13 +44,18 @@ export default function WorkPage() {
                 transition={{ duration: 0.6, delay: i * 0.1 }}
               >
                 <Link href={`/work/${p.slug}`} className="block group">
-                  <div className="aspect-[3/2] bg-[#e5e5e5] rounded-lg overflow-hidden mb-4">
-                    <img 
+                  
+                  {/* 👇 IMAGE CONTAINER (Updated for Next.js Image) */}
+                  <div className="relative aspect-[3/2] bg-[#e5e5e5] rounded-lg overflow-hidden mb-4">
+                    <Image 
                       src={p.image} 
                       alt={p.title} 
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      fill
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      sizes="(max-width: 768px) 100vw, 50vw"
                     />
                   </div>
+
                   <div className="flex items-center justify-between border-t border-black/10 pt-4">
                     <h2 className="font-serif text-2xl group-hover:text-[#c56a4e] transition-colors">
                       {p.title}
@@ -69,4 +75,4 @@ export default function WorkPage() {
       <Footer />
     </>
   );
-}
+                   }
