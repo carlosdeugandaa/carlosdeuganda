@@ -1,12 +1,12 @@
 // src/app/api/chat/route.ts
-import { streamText, convertToModelMessages, type UIMessage } from 'ai';
+import { streamText, convertToCoreMessages, type Message } from 'ai';
 import { model } from '@/lib/ai';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 export async function POST(req: Request) {
-  const { messages }: { messages: UIMessage[] } = await req.json();
+  const { messages }: { messages: Message[] } = await req.json();
 
   const result = streamText({
     model,
@@ -17,8 +17,8 @@ export async function POST(req: Request) {
     1. DukkaStore: A modern e-commerce platform built with Next.js, React, and Tailwind CSS.
     2. MamaCycle UG: An offline-first PWA for reproductive health tracking, supporting Luganda and English.
     Keep your answers concise, friendly, and professional. If someone asks about hiring Carlos, tell them to use the contact form on the website.`,
-    messages: await convertToModelMessages(messages),
+    messages: convertToCoreMessages(messages),
   });
 
-  return result.toUIMessageStreamResponse();
+  return result.toDataStreamResponse();
 }
