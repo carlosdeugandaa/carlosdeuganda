@@ -13,6 +13,10 @@ const nextConfig = {
       },
     ],
   },
+  // 👇 ADD THIS BLOCK
+  experimental: {
+    optimizePackageImports: ["react-icons", "framer-motion"],
+  },
 };
 
 module.exports = nextConfig;
