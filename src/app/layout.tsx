@@ -27,7 +27,7 @@ import "./globals.css";
 
 // The floating WhatsApp button (now global)
 import WhatsAppButton from "@/components/WhatsAppButton";
-
+import Chatbot from "@/components/Chatbot";
 // ------------------------------------------------------------
 // FONT SETUP
 // ------------------------------------------------------------
@@ -165,6 +165,7 @@ export default function RootLayout({
         
         {/* Floating WhatsApp button on every page */}
         <WhatsAppButton />
+         <Chatbot />
       </body>
     </html>
   );
