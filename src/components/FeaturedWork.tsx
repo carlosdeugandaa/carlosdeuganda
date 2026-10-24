@@ -6,6 +6,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import Image from "next/image"; // 👈 Added Next.js Image optimization
 import { projects } from "@/data/projects";
 
 export default function FeaturedWork() {
@@ -26,12 +27,7 @@ export default function FeaturedWork() {
         </div>
       </div>
 
-      {/* 
-        CAROUSEL CONTAINER 
-        - overflow-x-auto allows horizontal scrolling
-        - snap-x makes it snap to the cards
-        - no-scrollbar hides the ugly scrollbar (from globals.css)
-      */}
+      {/* CAROUSEL CONTAINER */}
       <div className="flex overflow-x-auto snap-x snap-mandatory gap-6 px-6 md:px-[calc((100vw-72rem)/2)] no-scrollbar pb-8">
         {projects.map((p, i) => (
           <motion.div
@@ -43,12 +39,15 @@ export default function FeaturedWork() {
             className="min-w-[85vw] md:min-w-[600px] snap-center"
           >
             <Link href={`/work/${p.slug}`} className="block group">
-              {/* Image container - 1200x800 ratio is aspect-[3/2] */}
-              <div className="aspect-[3/2] bg-[#2a2a2a] rounded-lg overflow-hidden mb-4 group-hover:opacity-90 transition-opacity duration-300">
-                <img 
+              
+              {/* 👇 IMAGE CONTAINER (Updated for Next.js Image) */}
+              <div className="relative aspect-[3/2] bg-[#2a2a2a] rounded-lg overflow-hidden mb-4 group-hover:opacity-90 transition-opacity duration-300">
+                <Image 
                   src={p.image} 
                   alt={p.title} 
-                  className="w-full h-full object-cover"
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 85vw, 600px"
                 />
               </div>
 
@@ -75,4 +74,4 @@ export default function FeaturedWork() {
       </div>
     </section>
   );
-      }
+            }
