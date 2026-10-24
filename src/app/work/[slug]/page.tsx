@@ -6,16 +6,15 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import Image from "next/image"; // 👈 Added Next.js Image optimization
 import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { projects } from "@/data/projects";
 
 export default function ProjectPage({ params }: { params: { slug: string } }) {
-  // Find the project in our local data that matches the URL slug
   const project = projects.find((p) => p.slug === params.slug);
 
-  // If the slug doesn't exist (e.g., user types /work/fake-project), show 404
   if (!project) {
     notFound();
   }
@@ -54,21 +53,24 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
             </p>
           </motion.div>
 
-          {/* HERO IMAGE */}
+          {/* 👇 HERO IMAGE (Updated for Next.js Image) */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="aspect-[3/2] bg-[#e5e5e5] rounded-lg overflow-hidden mb-20"
+            className="relative aspect-[3/2] bg-[#e5e5e5] rounded-lg overflow-hidden mb-20"
           >
-            <img 
+            <Image 
               src={project.image} 
               alt={project.title} 
-              className="w-full h-full object-cover"
+              fill
+              className="object-cover"
+              sizes="(max-width: 1024px) 100vw, 896px"
+              priority // Tells Next.js to load this image immediately since it's at the top
             />
           </motion.div>
 
-          {/* CONTENT SECTIONS (Problem, Solution, Results) */}
+          {/* CONTENT SECTIONS */}
           <div className="space-y-16 max-w-3xl">
             
             {/* PROBLEM */}
@@ -123,4 +125,4 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
       <Footer />
     </>
   );
-}
+                 }
