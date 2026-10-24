@@ -165,7 +165,7 @@ export default function RootLayout({
         
         {/* Floating WhatsApp button on every page */}
         <WhatsAppButton />
-         <Chatbot />
+        // <Chatbot />
       </body>
     </html>
   );
