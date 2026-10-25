@@ -5,7 +5,7 @@ import { useChat } from '@ai-sdk/react';
 import { useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { FaRobot, FaTimes } from 'react-icons/fa6'; // 👈 Added icons
+import { FaRobot, FaXmark } from 'react-icons/fa6'; // 👈 Fixed: FaTimes is now FaXmark
 
 export default function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);
@@ -29,7 +29,7 @@ export default function Chatbot() {
               <h3 className="font-serif">Carlos AI</h3>
             </div>
             <button onClick={() => setIsOpen(false)} className="text-xl hover:text-[#c56a4e] transition-colors">
-              <FaTimes size={18} />
+              <FaXmark size={18} />
             </button>
           </div>
 
@@ -97,7 +97,7 @@ export default function Chatbot() {
         }`}
         aria-label="Toggle AI Chat"
       >
-        {isOpen ? <FaTimes size={24} /> : <FaRobot size={26} />}
+        {isOpen ? <FaXmark size={24} /> : <FaRobot size={26} />}
       </button>
     </div>
   );
