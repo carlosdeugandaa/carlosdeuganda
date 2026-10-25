@@ -1,4 +1,5 @@
 // src/app/api/chat/route.ts
+
 import { streamText, convertToCoreMessages, type Message } from 'ai';
 import { model } from '@/lib/ai';
 
