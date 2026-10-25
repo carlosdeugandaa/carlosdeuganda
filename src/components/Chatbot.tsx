@@ -33,10 +33,10 @@ export default function Chatbot() {
               </p>
             )}
             
-            {/* Display Error if it happens */}
+                        {/* Display Error if it happens */}
             {error && (
-               <div className="bg-red-100 text-red-600 p-2 text-xs rounded border border-red-300">
-                 Error: {error.message || "Failed to connect to AI."}
+               <div className="bg-red-100 text-red-600 p-2 text-xs rounded border border-red-300 break-words">
+                 <strong>Error:</strong> {error.message || String(error)}
                </div>
             )}
 
