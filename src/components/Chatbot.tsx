@@ -6,7 +6,13 @@ import { useState } from 'react';
 
 export default function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);
-  const { messages, input, handleInputChange, handleSubmit, isLoading } = useChat();
+  
+  const { messages, input, handleInputChange, handleSubmit, isLoading, error } = useChat({
+    // 👇 This prints errors to the browser console (F12 on PC)
+    onError: (err) => {
+      console.error("FRONTEND_CHAT_ERROR:", err);
+    }
+  });
 
   return (
     <div className="fixed bottom-24 right-6 z-50">
@@ -26,21 +32,37 @@ export default function Chatbot() {
                 Hi! Ask me anything about Carlos's projects or skills.
               </p>
             )}
+            
+            {/* Display Error if it happens */}
+            {error && (
+               <div className="bg-red-100 text-red-600 p-2 text-xs rounded border border-red-300">
+                 Error: {error.message || "Failed to connect to AI."}
+               </div>
+            )}
+
             {messages.map((m) => (
               <div key={m.id} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                 <div className={`max-w-[85%] p-3 rounded-lg text-sm ${m.role === 'user' ? 'bg-[#c56a4e] text-white' : 'bg-gray-100 text-[#1a1a1a]'}`}>
-                  {m.parts.map((part, i) => 
-                    part.type === 'text' ? <span key={i}>{part.text}</span> : null
-                  )}
+                  {/* 👇 In AI SDK v4, the text is just in m.content */}
+                  {m.content}
                 </div>
               </div>
             ))}
+            
+            {/* Loading Indicator */}
+            {isLoading && (
+              <div className="flex justify-start">
+                <div className="bg-gray-100 text-[#1a1a1a] p-3 rounded-lg text-sm animate-pulse">
+                  Thinking...
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Input Form */}
           <form onSubmit={handleSubmit} className="p-3 border-t border-black/10 flex gap-2">
             <input
-              value={input}
+              value={input || ''}
               onChange={handleInputChange}
               placeholder="Ask a question..."
               className="flex-1 bg-transparent text-sm focus:outline-none"
@@ -63,4 +85,4 @@ export default function Chatbot() {
       </button>
     </div>
   );
-}
+            }
