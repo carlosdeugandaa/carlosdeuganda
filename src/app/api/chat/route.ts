@@ -19,19 +19,23 @@ export async function POST(req: Request) {
       2. MamaCycle UG: An offline-first PWA for reproductive health tracking, supporting Luganda and English.
       Keep your answers concise, friendly, and professional. If someone asks about hiring Carlos, tell them to use the contact form on the website.`,
       messages: convertToCoreMessages(messages),
-      // 👇 This will print to Vercel Logs if the AI fails
+      
+      // This logs the error to your Vercel Logs
       onError({ error }) {
         console.error('STREAM_TEXT_ERROR:', error); 
       },
     });
 
-    // 👇 Headers added to prevent Vercel from buffering the stream
+    // This returns the stream AND forces the real error message to the frontend
     return result.toDataStreamResponse({
-      headers: {
-        'Transfer-Encoding': 'chunked',
-        Connection: 'keep-alive',
+      getErrorMessage: (error) => {
+        if (error == null) return 'unknown error';
+        if (typeof error === 'string') return error;
+        if (error instanceof Error) return error.message;
+        return JSON.stringify(error);
       },
     });
+
   } catch (error) {
     console.error('API_ROUTE_ERROR:', error);
     return new Response('Internal Server Error', { status: 500 });
