@@ -10,13 +10,11 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Your original custom colors
+        // Custom structural colors
         bg: "#f7f5f0",
         ink: "#1a1a1a",
-        muted: "#6b6b6b",
-        accent: "#c56a4e",
         
-        // shadcn/ui structural colors
+        // shadcn/ui structural colors (We removed the duplicates here)
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -37,6 +35,10 @@ const config: Config = {
         muted: {
           DEFAULT: "hsl(var(--muted))",
           foreground: "hsl(var(--muted-foreground))",
+        },
+        accent: {
+          DEFAULT: "hsl(var(--accent))",
+          foreground: "hsl(var(--accent-foreground))",
         },
         popover: {
           DEFAULT: "hsl(var(--popover))",
