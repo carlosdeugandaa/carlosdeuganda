@@ -1,19 +1,3 @@
-/* ============================================================
-   Hero.tsx  —  HERO SECTION  [FULLY CENTERED]
-   ------------------------------------------------------------
-   Every element sits on the horizontal center axis:
-     - Name "Carlos De Uganda"
-     - Tagline
-     - Both buttons
-
-   How the centering is enforced:
-     1. "text-center" on the section -> centers text inside blocks
-     2. "flex flex-col items-center" on the inner wrapper ->
-        forces every child block onto the horizontal center
-     3. "justify-center" on the buttons row -> buttons stay
-        centered even when they wrap to two lines
-   ============================================================ */
-
 "use client";
 
 import { motion } from "framer-motion";
@@ -21,12 +5,16 @@ import Link from "next/link";
 
 export default function Hero() {
   return (
-    <section className="min-h-screen min-h-[100svh] flex items-center justify-center px-6 pt-20 text-center">
-      {/* flex flex-col + items-center = everything stacks on the
-          horizontal center axis, no matter how wide each block is */}
-      <div className="w-full max-w-4xl flex flex-col items-center">
+    <section className="relative min-h-screen min-h-[100svh] flex items-center justify-center px-6 pt-20 text-center overflow-hidden">
+      
+      {/* Subtle animated background orb */}
+      <motion.div 
+        animate={{ scale: [1, 1.2, 1], opacity: [0.15, 0.25, 0.15] }}
+        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vw] h-[80vw] max-w-[800px] max-h-[800px] bg-[#c56a4e] rounded-full blur-[100px] pointer-events-none -z-10"
+      />
 
-        {/* NAME */}
+      <div className="w-full max-w-4xl flex flex-col items-center relative z-10">
         <motion.h1
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -38,7 +26,6 @@ export default function Hero() {
           De Uganda
         </motion.h1>
 
-        {/* TAGLINE */}
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -49,7 +36,6 @@ export default function Hero() {
           that feel effortless — from Kampala to the world.
         </motion.p>
 
-        {/* BUTTONS */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -62,16 +48,14 @@ export default function Hero() {
           >
             View Work →
           </Link>
-
           <Link
             href="/contact"
-            className="px-7 py-3 border border-[#1a1a1a]/20 rounded-full text-sm hover:border-[#c56a4e] hover:text-[#c56a4e] transition"
+            className="px-7 py-3 border border-[#1a1a1a]/20 rounded-full text-sm hover:border-[#c56a4e] hover:text-[#c56a4e] transition bg-[#f7f5f0]/50 backdrop-blur-sm"
           >
             Get in Touch
           </Link>
         </motion.div>
-
       </div>
     </section>
   );
-         }
+}
