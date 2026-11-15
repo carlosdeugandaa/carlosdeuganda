@@ -1,42 +1,31 @@
-/* ============================================================
-   Services.tsx  —  "What I do" SECTION  [EVERYTHING CENTERED]
-   ------------------------------------------------------------
-   Three columns — number, title, and description all centered.
-
-   FIX LOG:
-     - text-center is now applied EXPLICITLY to each child
-       element (number div, h3 title, p description), not just
-       relying on the parent cascade.
-     - This guarantees the 01 / 02 / 03 numbers, the "Websites" /
-       "Apps" / "Digital Graphics" titles, and every line of the
-       description all sit on the center axis.
-   ============================================================ */
-
 "use client";
 
 import { motion } from "framer-motion";
+import { FaCode, FaMobileScreen, FaPalette } from "react-icons/fa6";
+import Link from "next/link";
 
 const services = [
   {
     title: "Websites",
     desc: "Fast, SEO-ready websites built to convert — from portfolio sites to full business platforms.",
+    Icon: FaCode,
   },
   {
     title: "Apps",
     desc: "Web and mobile apps built with React, Next.js, and Firebase. Clean UX, solid architecture.",
+    Icon: FaMobileScreen,
   },
   {
     title: "Digital Graphics",
     desc: "Logos, brand visuals, and social assets crafted to make your product look premium.",
+    Icon: FaPalette,
   },
 ];
 
 export default function Services() {
   return (
-    <section className="px-6 py-24">
+    <section className="px-6 py-24 bg-white/40">
       <div className="max-w-6xl mx-auto">
-
-        {/* SECTION HEADING — centered */}
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -55,30 +44,25 @@ export default function Services() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: i * 0.15 }}
-              className="border-t border-black/10 pt-6 text-center"
+              className="group border-t border-black/10 pt-8 text-center flex flex-col items-center"
             >
-
-              {/* NUMBER — 01 / 02 / 03 — centered */}
-              <div className="text-xs text-[#c56a4e] mb-2 text-center">
-                {String(i + 1).padStart(2, "0")}
+              <div className="w-16 h-16 rounded-full bg-[#c56a4e]/10 flex items-center justify-center mb-6 text-[#c56a4e] group-hover:scale-110 group-hover:bg-[#c56a4e] group-hover:text-white transition-all duration-300">
+                <s.Icon size={28} />
               </div>
-
-              {/* TITLE — Websites / Apps / Digital Graphics — centered */}
-              <h3 className="font-serif text-3xl mb-3 text-center">
-                {s.title}
-              </h3>
-
-              {/* DESCRIPTION — centered, but with a max-width
-                  so long lines don't stretch too wide inside the
-                  column (mx-auto keeps the block centered). */}
-              <p className="text-[#6b6b6b] leading-relaxed text-center max-w-sm mx-auto">
+              <h3 className="font-serif text-3xl mb-3">{s.title}</h3>
+              <p className="text-[#6b6b6b] leading-relaxed max-w-sm mx-auto">
                 {s.desc}
               </p>
-
             </motion.div>
           ))}
+        </div>
+
+        <div className="mt-16 text-center">
+          <Link href="/contact" className="inline-block px-8 py-3 bg-[#1a1a1a] text-white rounded-full text-sm hover:bg-[#c56a4e] transition shadow-lg">
+            View Pricing & Packages
+          </Link>
         </div>
       </div>
     </section>
   );
-                        }
+               }
