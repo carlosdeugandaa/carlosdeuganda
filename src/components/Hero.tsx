@@ -2,17 +2,17 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import WaveCubes from "./WaveCubes"; // 👈 Import the new component
 
 export default function Hero() {
   return (
     <section className="relative min-h-screen min-h-[100svh] flex items-center justify-center px-6 pt-20 text-center overflow-hidden">
       
-      {/* Subtle animated background orb */}
-      <motion.div 
-        animate={{ scale: [1, 1.2, 1], opacity: [0.15, 0.25, 0.15] }}
-        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vw] h-[80vw] max-w-[800px] max-h-[800px] bg-[#c56a4e] rounded-full blur-[100px] pointer-events-none -z-10"
-      />
+      {/* 👇 The 3D Wave Background */}
+      <WaveCubes />
+
+      {/* A soft gradient to fade the cubes out at the edges so they don't distract from the text */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#f7f5f0] via-transparent to-[#f7f5f0] pointer-events-none -z-10" />
 
       <div className="w-full max-w-4xl flex flex-col items-center relative z-10">
         <motion.h1
@@ -44,7 +44,7 @@ export default function Hero() {
         >
           <Link
             href="/work"
-            className="px-7 py-3 bg-[#1a1a1a] text-[#f7f5f0] rounded-full text-sm hover:bg-[#c56a4e] transition"
+            className="px-7 py-3 bg-[#1a1a1a] text-[#f7f5f0] rounded-full text-sm hover:bg-[#c56a4e] transition shadow-lg"
           >
             View Work →
           </Link>
@@ -58,4 +58,4 @@ export default function Hero() {
       </div>
     </section>
   );
-}
+                    }
