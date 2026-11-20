@@ -10,7 +10,8 @@ export async function POST(req: Request) {
     const { clientName, clientEmail, packageName, price, features } = await req.json();
 
     const stream = await renderToStream(
-      React.createElement(QuotePDF, { clientName, clientEmail, packageName, price, features })
+      // 👇 We added 'as any' to bypass the strict TypeScript error
+      React.createElement(QuotePDF, { clientName, clientEmail, packageName, price, features }) as any
     );
 
     return new NextResponse(stream as unknown as ReadableStream, {
