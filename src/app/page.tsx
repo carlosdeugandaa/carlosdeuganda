@@ -8,7 +8,7 @@ import FeaturedWork from "@/components/FeaturedWork";
 import FaqSection from "@/components/FaqSection";
 import ContactCTA from "@/components/ContactCTA";
 import Footer from "@/components/Footer";
-import QuoteForm from "@/components/QuoteForm";
+
 export default function Home() {
   return (
     <>
@@ -30,7 +30,7 @@ export default function Home() {
         
         {/* 5. The Offer (Pricing) */}
         <Services />
-        <QuoteForm />
+        
         {/* 6. The Work */}
         <FeaturedWork />
         
