@@ -1,68 +1,125 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { FaCode, FaMobileScreen, FaPalette } from "react-icons/fa6";
 import Link from "next/link";
+import { FaCheck } from "react-icons/fa6";
 
-const services = [
+const packages = [
   {
-    title: "Websites",
-    desc: "Fast, SEO-ready websites built to convert — from portfolio sites to full business platforms.",
-    Icon: FaCode,
+    name: "Business",
+    price: "UGX 200,000",
+    desc: "Best for Small Businesses & Startups",
+    features: [
+      "Basic Business Website (Up to 3 Pages)",
+      "Responsive Design (Mobile Friendly)",
+      "Standard Hosting & SSL Security",
+      "Contact Form & WhatsApp Integration",
+      "Basic SEO Setup",
+    ],
+    popular: false,
   },
   {
-    title: "Apps",
-    desc: "Web and mobile apps built with React, Next.js, and Firebase. Clean UX, solid architecture.",
-    Icon: FaMobileScreen,
+    name: "Business Plus",
+    price: "UGX 500,000",
+    desc: "Most Popular - Best Value",
+    features: [
+      "Business Website (Up to 7 Pages)",
+      "Graphics Design (Logo & Branding)",
+      "Custom Business Email",
+      "Advanced SEO & Analytics",
+      "Product Catalog (No Payment)",
+      "Priority Support (24hr Response)",
+    ],
+    popular: true,
   },
   {
-    title: "Digital Graphics",
-    desc: "Logos, brand visuals, and social assets crafted to make your product look premium.",
-    Icon: FaPalette,
+    name: "Enterprise",
+    price: "From UGX 1,200,000",
+    desc: "Tailored for Growing Enterprises",
+    features: [
+      "Custom Website & Web App (Up to 15 Pages)",
+      "Full E-commerce + Payment Integration",
+      "WhatsApp Automation & Chatbots",
+      "IT Solutions & System Maintenance",
+      "24/7 Dedicated Support & Training",
+    ],
+    popular: false,
   },
 ];
 
 export default function Services() {
   return (
-    <section className="px-6 py-24 bg-white/40">
+    <section id="services" className="px-6 py-24 bg-[#f7f5f0]">
       <div className="max-w-6xl mx-auto">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="font-serif text-4xl md:text-6xl mb-16 text-center dropcap"
-        >
-          What I do
-        </motion.h2>
+        <div className="text-center mb-16">
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="font-serif text-4xl md:text-6xl mb-4 dropcap"
+          >
+            Choose Your Plan
+          </motion.h2>
+          <p className="text-[#6b6b6b]">Smart Solutions for a Digital Tomorrow.</p>
+        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-          {services.map((s, i) => (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {packages.map((pkg, i) => (
             <motion.div
-              key={s.title}
+              key={pkg.name}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: i * 0.15 }}
-              className="group border-t border-black/10 pt-8 text-center flex flex-col items-center"
+              className={`relative p-8 rounded-2xl border ${
+                pkg.popular 
+                  ? "bg-[#1a1a1a] text-[#f7f5f0] border-[#1a1a1a] shadow-2xl scale-105 z-10" 
+                  : "bg-white text-[#1a1a1a] border-black/10 shadow-lg"
+              }`}
             >
-              <div className="w-16 h-16 rounded-full bg-[#c56a4e]/10 flex items-center justify-center mb-6 text-[#c56a4e] group-hover:scale-110 group-hover:bg-[#c56a4e] group-hover:text-white transition-all duration-300">
-                <s.Icon size={28} />
-              </div>
-              <h3 className="font-serif text-3xl mb-3">{s.title}</h3>
-              <p className="text-[#6b6b6b] leading-relaxed max-w-sm mx-auto">
-                {s.desc}
+              {pkg.popular && (
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[#c56a4e] text-white text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wider">
+                  Most Popular
+                </div>
+              )}
+              
+              <h3 className="font-serif text-2xl mb-2">{pkg.name}</h3>
+              <p className={`text-sm mb-6 ${pkg.popular ? "text-gray-400" : "text-[#6b6b6b]"}`}>
+                {pkg.desc}
               </p>
+              
+              <div className="text-4xl font-bold mb-8">
+                {pkg.price}
+              </div>
+
+              <ul className="space-y-4 mb-8">
+                {pkg.features.map((feature, idx) => (
+                  <li key={idx} className="flex items-start gap-3 text-sm">
+                    <FaCheck className={`mt-1 shrink-0 ${pkg.popular ? "text-[#c56a4e]" : "text-green-600"}`} />
+                    <span className={pkg.popular ? "text-gray-300" : "text-[#6b6b6b]"}>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <Link
+                href="/contact"
+                className={`block w-full text-center py-3 rounded-full text-sm font-medium transition ${
+                  pkg.popular
+                    ? "bg-[#c56a4e] text-white hover:bg-white hover:text-[#1a1a1a]"
+                    : "bg-[#1a1a1a] text-white hover:bg-[#c56a4e]"
+                }`}
+              >
+                Get Started
+              </Link>
             </motion.div>
           ))}
         </div>
-
-        <div className="mt-16 text-center">
-          <Link href="/contact" className="inline-block px-8 py-3 bg-[#1a1a1a] text-white rounded-full text-sm hover:bg-[#c56a4e] transition shadow-lg">
-            View Pricing & Packages
-          </Link>
-        </div>
+        
+        <p className="text-center text-sm text-[#6b6b6b] mt-12">
+          * All packages include 1 year of standard hosting. Ongoing maintenance & updates: UGX 30,000/month.
+        </p>
       </div>
     </section>
   );
-               }
+        }
