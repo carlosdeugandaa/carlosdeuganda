@@ -117,7 +117,7 @@ export default function Services() {
         </div>
         
         <p className="text-center text-sm text-[#6b6b6b] mt-12">
-          * All packages include 1 year of standard hosting. Ongoing maintenance & updates: UGX 30,000/month.
+          * All packages come with a custom domain, Hosting is 30k per month.
         </p>
       </div>
     </section>
