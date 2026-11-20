@@ -61,17 +61,20 @@ export default function Testimonials() {
 
       {/* The Marquee Container */}
       <div className="marquee">
-        {/* We map over the array TWICE so it loops seamlessly */}
+        {/* Map over the array TWICE for a seamless loop */}
         {[...reviews, ...reviews].map((t, i) => (
           <div
             key={i}
-            className="mx-4 min-w-[320px] md:min-w-[400px] bg-[#2a2a2a] p-8 rounded-xl border border-white/5 flex flex-col justify-between"
+            className="mx-3 w-[300px] md:w-[400px] flex-shrink-0 bg-[#2a2a2a] p-8 rounded-xl border border-white/5 flex flex-col justify-between"
           >
             <div>
               <div className="flex gap-1 mb-6 text-lg">
                 {renderStars(t.stars)}
               </div>
-              <p className="text-gray-300 leading-relaxed mb-8 text-lg">"{t.quote}"</p>
+              {/* whitespace-normal ensures the text wraps properly */}
+              <p className="text-gray-300 leading-relaxed mb-8 text-base md:text-lg whitespace-normal">
+                "{t.quote}"
+              </p>
             </div>
             
             <div>
@@ -83,4 +86,4 @@ export default function Testimonials() {
       </div>
     </section>
   );
-    }
+        }
