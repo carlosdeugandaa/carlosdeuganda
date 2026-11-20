@@ -5,47 +5,42 @@ import { FaStar, FaStarHalfAlt } from "react-icons/fa";
 
 const reviews = [
   {
-    quote: "Carlos built our e-commerce site in two weeks. The mobile money integration works flawlessly and our sales have doubled.",
-    author: "Sarah K.",
-    role: "Founder, DukkaStore",
+    quote: "Carlos built our school's website and a portal for parents to check termly reports. The system is incredibly fast and easy to use.",
+    author: "Principal, Bright Academy",
+    role: "Education Sector",
     stars: 5,
   },
   {
-    quote: "Great communication and fast delivery. The app works perfectly for our health workers. Only minor delays on the initial timeline, but worth the wait.",
-    author: "David M.",
-    role: "Director, HealthApp UG",
-    stars: 4,
+    quote: "Our hardware store needed an online catalog. Carlos delivered a clean, mobile-friendly site that brought us new customers.",
+    author: "Kampala Hardware",
+    role: "Retail Business",
+    stars: 4.5,
   },
   {
-    quote: "The digital graphics he designed for our brand completely changed how our customers see us. Truly premium work.",
-    author: "Jessica T.",
-    role: "Marketing Lead",
+    quote: "The digital graphics and business cards he designed completely changed how our clinic looks to patients. Very professional.",
+    author: "Dr. Sarah",
+    role: "Luzira Health Clinic",
     stars: 5,
   },
   {
-    quote: "Very knowledgeable developer. He fixed our broken PHP site and moved us to a faster Next.js setup. Highly recommend.",
+    quote: "We hired him to fix our slow PHP website and move it to a modern setup. The site loads instantly now. Highly recommend.",
     author: "Brian O.",
     role: "Business Owner",
     stars: 5,
   },
   {
-    quote: "Delivered exactly what we asked for. The AI chatbot he added to our site is saving us hours of customer support time.",
+    quote: "He set up a WhatsApp chatbot for our restaurant to take bookings automatically. It saves us hours every single day.",
     author: "Mercy A.",
-    role: "Operations Manager",
+    role: "Hospitality",
     stars: 4.5,
   },
 ];
 
-// Helper to render stars
 const renderStars = (rating: number) => {
   return Array.from({ length: 5 }).map((_, i) => {
-    if (i < Math.floor(rating)) {
-      return <FaStar key={i} className="text-[#c56a4e]" />;
-    } else if (i < rating) {
-      return <FaStarHalfAlt key={i} className="text-[#c56a4e]" />;
-    } else {
-      return <FaStar key={i} className="text-gray-600" />;
-    }
+    if (i < Math.floor(rating)) return <FaStar key={i} className="text-[#c56a4e]" />;
+    if (i < rating) return <FaStarHalfAlt key={i} className="text-[#c56a4e]" />;
+    return <FaStar key={i} className="text-gray-600" />;
   });
 };
 
@@ -64,16 +59,13 @@ export default function Testimonials() {
         </motion.h2>
       </div>
 
-      {/* Horizontal Carousel Container */}
-      <div className="flex overflow-x-auto snap-x snap-mandatory gap-6 px-6 md:px-[calc((100vw-72rem)/2)] no-scrollbar pb-8">
-        {reviews.map((t, i) => (
-          <motion.div
+      {/* The Marquee Container */}
+      <div className="marquee">
+        {/* We map over the array TWICE so it loops seamlessly */}
+        {[...reviews, ...reviews].map((t, i) => (
+          <div
             key={i}
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: i * 0.1 }}
-            className="min-w-[85vw] md:min-w-[400px] snap-center bg-[#2a2a2a] p-8 rounded-xl border border-white/5 flex flex-col justify-between"
+            className="mx-4 min-w-[320px] md:min-w-[400px] bg-[#2a2a2a] p-8 rounded-xl border border-white/5 flex flex-col justify-between"
           >
             <div>
               <div className="flex gap-1 mb-6 text-lg">
@@ -86,7 +78,7 @@ export default function Testimonials() {
               <p className="font-bold text-[#f7f5f0]">{t.author}</p>
               <p className="text-sm text-gray-500">{t.role}</p>
             </div>
-          </motion.div>
+          </div>
         ))}
       </div>
     </section>
