@@ -20,10 +20,12 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 const links = [
-  { href: "/",        label: "Home" },
-  { href: "/work",    label: "Work" },
+  { href: "/",          label: "Home" },
+  { href: "#services",  label: "Services" },
+  { href: "#about",     label: "About" },
+  { href: "#faq",       label: "FAQ" },
+  { href: "/work",      label: "Work" },
   { href: "/contact",   label: "Contact" },
-  
 ];
 
 export default function Navbar() {
