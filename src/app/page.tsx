@@ -1,35 +1,44 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import Stats from "@/components/Stats";
 import TechCarousel from "@/components/TechCarousel";
 import Services from "@/components/Services";
+import AboutSection from "@/components/AboutSection";
 import Testimonials from "@/components/Testimonials";
 import FeaturedWork from "@/components/FeaturedWork";
-import BlogPreview from "@/components/BlogPreview";
+import FaqSection from "@/components/FaqSection";
 import ContactCTA from "@/components/ContactCTA";
 import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
     <>
-      {/* Adds the noise texture overlay to the whole site */}
       <div className="bg-noise" />
       
       <Navbar />
+      
       <main>
+        {/* 1. The Hook */}
         <Hero />
-        <Stats />
         <TechCarousel />
+        
+        {/* 2. The Offer */}
         <Services />
         
-        {/* New Premium Sections */}
+        {/* 3. The Trust */}
         <Testimonials />
-        <FeaturedWork />
-        <BlogPreview />
         
+        {/* 4. The Authority */}
+        <FeaturedWork />
+        <AboutSection />
+        
+        {/* 5. The Objections Handled */}
+        <FaqSection />
+        
+        {/* 6. The Close */}
         <ContactCTA />
       </main>
+      
       <Footer />
     </>
   );
-}
+        }
