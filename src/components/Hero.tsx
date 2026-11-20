@@ -67,7 +67,7 @@ export default function Hero() {
           */}
           <div className="relative w-full max-w-[400px] aspect-[4/5] overflow-hidden rounded-[2rem] border-4 border-white shadow-2xl">
             <Image
-              src="/carlos-hero.png"
+              src="/profile.png"
               alt="Carlos De Uganda - Full Stack Developer"
               fill
               priority
