@@ -11,10 +11,10 @@ import BrandLogo from "./BrandLogo"; // 👈 Import the new logo
 // Updated links to include the homepage sections
 const links = [
   { href: "/",          label: "Home" },
-  { href: "#services",  label: "Services" },
-  { href: "#about",     label: "About" },
-  { href: "#faq",       label: "FAQ" },
+  
   { href: "/work",      label: "Work" },
+   
+  { href: "/about",      label: "About" },
   { href: "/contact",   label: "Contact" },
 ];
 
