@@ -74,8 +74,7 @@ export default function Footer() {
               <BrandLogo className="h-12 w-auto" />
             </div>
             <p className="text-[#6b6b6b] leading-relaxed max-w-xs mt-4">
-              Your Vision + Our Tech = Real Results. We build websites, apps, 
-              and digital graphics from Kampala, Uganda.
+              Where there is a will there is a way
             </p>
           </div>
 
@@ -143,7 +142,7 @@ export default function Footer() {
       <div className="px-6 py-6 border-t border-black/5">
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-2 text-xs text-[#6b6b6b]">
           {/* Updated copyright to CARLOS TECH */}
-          <p>© {year} CARLOS TECH IT SOLUTIONS. All rights reserved.</p>
+          <p>© {year} CARLOS TECH . All rights reserved.</p>
           <p className="flex items-center gap-2">
             <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#c56a4e]" />
             <span>{dateStr || "—"}</span>
