@@ -103,7 +103,7 @@ export default function Services() {
               </ul>
 
               <Link
-                href="/contact"
+                href={`/start-project?plan=${pkg.name}`}
                 className={`block w-full text-center py-3 rounded-full text-sm font-medium transition ${
                   pkg.popular
                     ? "bg-[#c56a4e] text-white hover:bg-white hover:text-[#1a1a1a]"
