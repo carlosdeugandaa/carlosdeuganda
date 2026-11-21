@@ -111,7 +111,7 @@ export async function POST(request: Request) {
     });
 
     // RENDER PDF
-    const pdfBuffer = await renderToBuffer(pdfDocument);
+    const pdfBuffer = await renderToBuffer(pdfDocument as any);
 
     // CREATE SAFE FILE NAME
     const safeName = clientName
