@@ -1,4 +1,3 @@
-
 import { NextResponse } from "next/server";
 import { generateText } from "ai";
 import { model } from "@/lib/ai";
@@ -278,7 +277,34 @@ Requested features: ${features.join(", ") || "Standard package features"}
     }
 
     // ======================================
-    // 9. SEND LEAD TO CARLOS TECH EMAIL
+    // 9. SAVE LEAD TO SUPABASE DATABASE 👈 (ADDED HERE)
+    // ======================================
+    try {
+      const { error: dbError } = await supabaseAdmin
+        .from('leads')
+        .insert([
+          {
+            name: name,
+            email: email,
+            phone: phone,
+            business_name: businessName || null,
+            project_goal: goal,
+            estimated_price: aiPrice,
+          }
+        ]);
+
+      if (dbError) {
+        console.error("Supabase Insert Error:", dbError);
+        // We don't return an error here so the user still gets their quote
+      } else {
+        console.log("Lead successfully saved to Supabase.");
+      }
+    } catch (dbConnectionError) {
+      console.error("Supabase Connection Error:", dbConnectionError);
+    }
+
+    // ======================================
+    // 10. SEND LEAD TO CARLOS TECH EMAIL
     // ======================================
 
     const accessKey = process.env.WEB3FORMS_ACCESS_KEY;
@@ -325,7 +351,7 @@ Requested features: ${features.join(", ") || "Standard package features"}
     }
 
     // ======================================
-    // 10. RETURN PROPOSAL TO THE WEBSITE
+    // 11. RETURN PROPOSAL TO THE WEBSITE
     // ======================================
 
     return NextResponse.json({
@@ -371,4 +397,4 @@ Requested features: ${features.join(", ") || "Standard package features"}
       { status: 500 }
     );
   }
-}
+  }
