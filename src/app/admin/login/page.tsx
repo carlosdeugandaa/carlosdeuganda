@@ -19,17 +19,30 @@ export default function AdminLogin() {
     setLoading(true);
     setError("");
 
-    const { error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
+    // A timeout to prevent the page from hanging forever due to Supabase WebLock bug
+    const timeout = new Promise<never>((_, reject) =>
+      setTimeout(() => reject(new Error("Login timed out. Please refresh the page and try again.")), 15000)
+    );
 
-    if (error) {
-      setError(error.message);
+    try {
+      const { error } = await Promise.race([
+        supabase.auth.signInWithPassword({
+          email,
+          password,
+        }),
+        timeout
+      ]);
+
+      if (error) {
+        setError(error.message);
+        setLoading(false);
+      } else {
+        // If successful, redirect to the admin dashboard
+        router.push("/admin");
+      }
+    } catch (err: any) {
+      setError(err.message || "An unexpected error occurred.");
       setLoading(false);
-    } else {
-      // If successful, redirect to the admin dashboard
-      router.push("/admin");
     }
   };
 
@@ -41,10 +54,10 @@ export default function AdminLogin() {
           <BrandLogo className="h-12 w-auto" />
         </div>
 
-        <h1 className="font-serif text-2xl text-center mb-6">Admin Portal</h1>
+        <h1 className="font-serif text-2xl text-center mb-6 text-[#1a1a1a]">Admin Portal</h1>
 
         {error && (
-          <div className="bg-red-50 text-red-600 p-3 rounded-lg text-sm mb-4">
+          <div className="bg-red-50 text-red-600 p-3 rounded-lg text-sm mb-4 break-words">
             {error}
           </div>
         )}
@@ -56,8 +69,9 @@ export default function AdminLogin() {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="admin@carlosdeuganda.com"
+              placeholder="carlosdeuganda@gmail.com"
               required
+              className="bg-transparent"
             />
           </div>
           <div>
@@ -68,6 +82,7 @@ export default function AdminLogin() {
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
               required
+              className="bg-transparent"
             />
           </div>
           <Button
@@ -81,4 +96,4 @@ export default function AdminLogin() {
       </div>
     </div>
   );
-      }
+    }
