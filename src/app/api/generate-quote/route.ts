@@ -2,6 +2,7 @@
 import { NextResponse } from "next/server";
 import { generateText } from "ai";
 import { model } from "@/lib/ai";
+src/app/api/generate-quote/route.ts;
 
 export const runtime = "nodejs";
 
